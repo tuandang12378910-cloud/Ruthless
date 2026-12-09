@@ -309,6 +309,8 @@ client.on("interactionCreate", async interaction => {
     }
 
     if (!interaction.isChatInputCommand()) return;
+    const { commandName, channel, member, user } = interaction;
+
   if (commandName === "setup-ticket") {
     const embed = new EmbedBuilder()
       .setColor("#7028A8")
