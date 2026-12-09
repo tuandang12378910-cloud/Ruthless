@@ -320,7 +320,7 @@ client.on("interactionCreate", async interaction => {
         `• Ping đội ngũ <@&${process.env.SUPPORT_ROLE_ID}> để được hỗ trợ nhanh chóng.\n\n` +
         `> ⚠️ **Lưu ý:** \`Không Tạo Ticket khi không có nhu cầu.\``
       )
-      .setImage("5321DD76-309A-4012-ACD8-96A50DFE38A2")
+     
       .setFooter({ text: "ruthless TICKET" });
 
     const row = new ActionRowBuilder().addComponents(
@@ -341,9 +341,7 @@ client.on("interactionCreate", async interaction => {
   }
 
     
-        components: [new ActionRowBuilder().addComponents(menu)]
-      });
-    }
+        
 
     if (!isTicket(channel)) {
       return interaction.reply({
