@@ -480,5 +480,25 @@ client.on("interactionCreate", async interaction => {
     }
   }
 });
+const PREFIX = "!";
+
+client.on("messageCreate", async (message) => {
+  if (message.author.bot || !message.guild || !message.content.startsWith(PREFIX)) return;
+
+  const cmd = message.content.slice(PREFIX.length).trim().split(/ +/)[0].toLowerCase();
+  const channel = message.channel;
+
+  if (cmd === "close") {
+    if (!isTicket(channel)) return;
+    await message.reply("🔒 Đang đóng ticket...");
+    await closeTicket(channel, message.author);
+  }
+
+  if (cmd === "delete") {
+    if (!isTicket(channel)) return;
+    await message.reply("🗑️ Phòng ticket sẽ bị xóa sau 3 giây...");
+    setTimeout(() => channel.delete().catch(() => {}), 3000);
+  }
+});
 
 client.login(process.env.TOKEN);
