@@ -162,14 +162,17 @@ client.once("ready", async () => {
 
 client.on("interactionCreate", async interaction => {
   try {
-    if (interaction.isStringSelectMenu() &&
-        interaction.customId === "ticket-create") {
+        const isSelectMenu = interaction.isStringSelectMenu() && interaction.customId === "ticket-create";
+    const isTicketBtn = interaction.isButton() && ["ticket-btn-purchase", "ticket-btn-support"].includes(interaction.customId);
 
+    if (isSelectMenu || isTicketBtn) {
       await interaction.deferReply({ ephemeral: true });
 
       const guild = interaction.guild;
       const member = interaction.member;
-      const type = interaction.values[0];
+      const type = isSelectMenu
+        ? interaction.values[0]
+        : interaction.customId.replace("ticket-btn-", "");
 
       const existing = guild.channels.cache.find(channel =>
         isTicket(channel) &&
@@ -306,34 +309,38 @@ client.on("interactionCreate", async interaction => {
     }
 
     if (!interaction.isChatInputCommand()) return;
+  if (commandName === "setup-ticket") {
+    const embed = new EmbedBuilder()
+      .setColor("#7028A8")
+      .setDescription(
+        `# Hệ Thống Ticket RUTHLESS STORE 🚀\n` +
+        `Chỉ Tạo Ticket khi cần thiết\n` +
+        `• Nhấn nút \`Mua Hàng\` bên dưới để mở ticket mua sản phẩm.\n` +
+        `• Điền đầy đủ thông tin vấn đề bạn đang gặp phải.\n` +
+        `• Ping đội ngũ <@&${process.env.SUPPORT_ROLE_ID}> để được hỗ trợ nhanh chóng.\n\n` +
+        `> ⚠️ **Lưu ý:** \`Không Tạo Ticket khi không có nhu cầu.\``
+      )
+      .setImage("5321DD76-309A-4012-ACD8-96A50DFE38A2")
+      .setFooter({ text: "ruthless TICKET" });
 
-    const { commandName, channel, member, user, guild } = interaction;
+    const row = new ActionRowBuilder().addComponents(
+      new ButtonBuilder()
+        .setCustomId("ticket-btn-purchase")
+        .setLabel("Mua Hàng")
+        .setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder()
+        .setCustomId("ticket-btn-support")
+        .setLabel("Support")
+        .setStyle(ButtonStyle.Secondary)
+    );
 
-    if (commandName === "setup-ticket") {
-      const embed = new EmbedBuilder()
-        .setColor("#7028A8")
-        .setTitle("RUTHLESS TICKET")
-        .setDescription(
-          "Chào mừng bạn đến với hệ thống hỗ trợ!\n\n" +
-          "Chọn loại ticket bên dưới để mở một phòng hỗ trợ riêng."
-        )
-        .setFooter({ text: "ruthless TICKET" });
+    return interaction.reply({
+      embeds: [embed],
+      components: [row]
+    });
+  }
 
-      const menu = new StringSelectMenuBuilder()
-        .setCustomId("ticket-create")
-        .setPlaceholder("Chọn loại ticket...")
-        .addOptions(
-          Object.entries(TYPES).map(([value, label]) => ({
-            label,
-            value,
-            emoji: value === "support" ? "🛠️" :
-              value === "report" ? "🚨" :
-              value === "purchase" ? "🛒" : "💬"
-          }))
-        );
-
-      return interaction.reply({
-        embeds: [embed],
+    
         components: [new ActionRowBuilder().addComponents(menu)]
       });
     }
