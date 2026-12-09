@@ -521,7 +521,7 @@ client.on("messageCreate", async (message) => {
         },
         {
           color: 0xf1c40f,
-          description: "<a:bst:1580173069736091719>  **BOOST SERVER**\n\n↳ x2 💎 1m ≫ **20.000VND**\n↳ x2 💎 4m ≫ **40.000VND**\n↳ x14 💎 1m ≫ **140.000VND**\n↳ x20 💎 1m ≫ **200.000VND**\n↳ x14 💎 4m ≫ **280.000VND**\n↳ x20 💎 4m ≫ **400.000VND**\n↳ x28 💎 4m ≫ **560.000VND**\n\n♡⸝⸝ **LƯU Ý :**\nKhông được kick/ban bất cứ tài khoản boost nào của shop.\nĐưa đúng server không được đưa nhầm link (nên là link vĩnh viễn).\nServer không được mở Apply to join (duyệt để vào) hay Xác minh sđt.\nBắt buộc bật Lịch Sử Boost.\nBoost 1 Tháng Bảo Hành 25 Ngày | Boost 4 Tháng Bảo Hành 3 Tháng. ‼️"
+          description: "<a:bst:1580173069736091719>  **BOOST SERVER**\n\n↳ x2 "<a:bst:1580173069736091719> 1m ≫ **20.000VND**\n↳ x2 "<a:bst:1580173069736091719> 4m ≫ **40.000VND**\n↳ x14 "<a:bst:1580173069736091719> 1m ≫ **140.000VND**\n↳ x20 "<a:bst:1580173069736091719> 1m ≫ **200.000VND**\n↳ x14 💎 4m ≫ **280.000VND**\n↳ x20 💎 4m ≫ **400.000VND**\n↳ x28 💎 4m ≫ **560.000VND**\n\n♡⸝⸝ **LƯU Ý :**\nKhông được kick/ban bất cứ tài khoản boost nào của shop.\nĐưa đúng server không được đưa nhầm link (nên là link vĩnh viễn).\nServer không được mở Apply to join (duyệt để vào) hay Xác minh sđt.\nBắt buộc bật Lịch Sử Boost.\nBoost 1 Tháng Bảo Hành 25 Ngày | Boost 4 Tháng Bảo Hành 3 Tháng. ‼️"
         }
       ]
     });
