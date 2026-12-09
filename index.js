@@ -315,12 +315,12 @@ client.on("interactionCreate", async interaction => {
     const embed = new EmbedBuilder()
       .setColor("#7028A8")
       .setDescription(
-        `# Hệ Thống Ticket RUTHLESS STORE 🚀\n` +
+        `# Hệ Thống Ticket RUTHLESS STORE 🛍️\n` +
         `Chỉ Tạo Ticket khi cần thiết\n` +
         `• Nhấn nút \`Mua Hàng\` bên dưới để mở ticket mua sản phẩm.\n` +
-        `• Điền đầy đủ thông tin vấn đề bạn đang gặp phải.\n` +
-        `• Ping đội ngũ <@&${process.env.SUPPORT_ROLE_ID}> để được hỗ trợ nhanh chóng.\n\n` +
-        `> ⚠️ **Lưu ý:** \`Không Tạo Ticket khi không có nhu cầu.\``
+        `• Vui lòng nhập các thông tin mà bạn đang mắc phải.\n` +
+        `• tag <@&${process.env.SUPPORT_ROLE_ID}> để được hỗ trợ nhanh chóng.\n\n` +
+        `> ⚠️ **Lưu ý:** \`Cấm Tạo Ticket khi không có nhu cầu.\``
       )
      
       .setFooter({ text: "ruthless TICKET" });
