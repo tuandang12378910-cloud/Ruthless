@@ -509,15 +509,15 @@ client.on("messageCreate", async (message) => {
       embeds: [
         {
           color: 0xf1c40f,
-          description: "<:pcl_nitro:1534718474473967749> **NITRO BOOST / TRIAL**\n\n✣ Nitro 1 tháng (BHF) : **90.000VND**\n✣ Nitro 2 tháng (BH1M) : **100.000VND**\n✣ Nitro 2 tháng VIP (BHF) : **140.000VND**\n✣ Nitro 1 năm (BHF) : **850.000VND**\n✣ Nitro Lần Đầu 4 tháng : **70.000VND**\n✣ Link Kích Hoạt Nitro 3M : **35.000VND**\n✣ Gỡ Thanh Toán Đỏ : **20.000VND**\n\n💌 **GIA HẠN NITRO = GMAIL**\n\n‼️ **Lưu ý khi mua hàng :**\n⚡ Hàng login sẽ yêu cầu shop đăng nhập vào tài khoản để hỗ trợ kích hoạt.\n⚡ Khách hàng vui lòng đổi lại mật khẩu sau khi đơn hàng hoàn thành."
+          description: "<a:nicho:1580172966581248040> **NITRO BOOST / TRIAL**\n\n✣ Nitro 1 tháng (BHF) : **90.000VND**\n✣ Nitro 2 tháng (BH1M) : **100.000VND**\n✣ Nitro 2 tháng VIP (BHF) : **140.000VND**\n✣ Nitro 1 năm (BHF) : **850.000VND**\n✣ Nitro Lần Đầu 4 tháng : **70.000VND**\n✣ Link Kích Hoạt Nitro 3M : **35.000VND**\n✣ Gỡ Thanh Toán Đỏ : **20.000VND**\n\n💌 **GIA HẠN NITRO = GMAIL**\n\n‼️ **Lưu ý khi mua hàng :**\n⚡ Hàng login sẽ yêu cầu shop đăng nhập vào tài khoản để hỗ trợ kích hoạt.\n⚡ Khách hàng vui lòng đổi lại mật khẩu sau khi đơn hàng hoàn thành."
         },
         {
           color: 0xf1c40f,
-          description: "<:decor:1379144554237661337> **DECOR/FRAMES/NPL ( LOGIN )**\nHình thức đăng nhập tài khoản, bạn cần cung cấp thông tin để mình làm đơn.\n----------------------\n♡⸝⸝ 66.000VND ➤ **22.000VND**\n♡⸝⸝ 79.000VND ➤ **33.000VND**\n♡⸝⸝ 92.000VND ➤ **45.000VND**\n♡⸝⸝ 105.000VND ➤ **60.000VND**\n♡⸝⸝ 111.000VND ➤ **85.000VND**\n♡⸝⸝ 118.000VND ➤ **73.000VND**\n♡⸝⸝ 131.000VND ➤ **90.000VND**\n♡⸝⸝ 136.000VND ➤ **95.000VND**\n♡⸝⸝ 146.000VND ➤ **105.000VND**\n♡⸝⸝ 189.000VND ➤ **130.000VND**\n----------------------\n⚠️ **Lưu ý khi mua hàng :**\n♡⸝⸝ Khách hàng vui lòng chuẩn bị tài khoản và mật khẩu chính xác trước khi gửi vào ticket."
+          description: "<:de_co:1580176855070150737> **DECOR/FRAMES/NPL ( LOGIN )**\nHình thức đăng nhập tài khoản, bạn cần cung cấp thông tin để mình làm đơn.\n----------------------\n♡⸝⸝ 66.000VND ➤ **22.000VND**\n♡⸝⸝ 79.000VND ➤ **33.000VND**\n♡⸝⸝ 92.000VND ➤ **45.000VND**\n♡⸝⸝ 105.000VND ➤ **60.000VND**\n♡⸝⸝ 111.000VND ➤ **85.000VND**\n♡⸝⸝ 118.000VND ➤ **73.000VND**\n♡⸝⸝ 131.000VND ➤ **90.000VND**\n♡⸝⸝ 136.000VND ➤ **95.000VND**\n♡⸝⸝ 146.000VND ➤ **105.000VND**\n♡⸝⸝ 189.000VND ➤ **130.000VND**\n----------------------\n⚠️ **Lưu ý khi mua hàng :**\n♡⸝⸝ Khách hàng vui lòng chuẩn bị tài khoản và mật khẩu chính xác trước khi gửi vào ticket."
         },
         {
           color: 0xf1c40f,
-          description: "<:decor:1548032226548125846> **DECOR/FRAMES/NPL ( G!FT )**\n✨ Dùng để tặng cho người thân, bạn bè hoặc ngại mua dạng login, k cần tk mk chỉ cần nhấn và nhận.\n\n☆ 66.000VND - - > **40.000VND**\n☆ 79.000VND - - > **50.000VND**\n☆ 92.000VND - - > **60.000VND**\n☆ 105.000VND - - > **65.000VND**\n☆ 111.000VND - - > **70.000VND**\n☆ 118.000VND - - > **80.000VND**\n☆ 131.000VND - - > **95.000VND**\n☆ 141.000VND - - > **110.000VND**\n☆ 146.000VND - - > **115.000VND**\n☆ 189.000VND - - > **135.000VND**"
+          description: "<:de_co:1580176855070150737> **DECOR/FRAMES/NPL ( G!FT )**\n✨ Dùng để tặng cho người thân, bạn bè hoặc ngại mua dạng login, k cần tk mk chỉ cần nhấn và nhận.\n\n☆ 66.000VND - - > **40.000VND**\n☆ 79.000VND - - > **50.000VND**\n☆ 92.000VND - - > **60.000VND**\n☆ 105.000VND - - > **65.000VND**\n☆ 111.000VND - - > **70.000VND**\n☆ 118.000VND - - > **80.000VND**\n☆ 131.000VND - - > **95.000VND**\n☆ 141.000VND - - > **110.000VND**\n☆ 146.000VND - - > **115.000VND**\n☆ 189.000VND - - > **135.000VND**"
         },
         {
           color: 0xf1c40f,
