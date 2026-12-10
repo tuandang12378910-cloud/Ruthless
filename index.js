@@ -468,6 +468,33 @@ client.on("interactionCreate", async interaction => {
         files: [file]
       });
     }
+        if (interaction.isButton() && interaction.customId.startsWith("xacnhan_")) {
+      if (!interaction.member.permissions.has("Administrator")) {
+        return interaction.reply({ content: "❌ Chỉ chủ shop mới được bấm nút này!", ephemeral: true });
+      }
+
+      const [, orderCode, amountStr, txCode] = interaction.customId.split("_");
+      const formattedMoney = parseInt(amountStr).toLocaleString("vi-VN") + " đ";
+
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
+      const pad = (n) => n.toString().padStart(2, "0");
+      const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear().toString().slice(-2)}`;
+
+      const successEmbed = new EmbedBuilder()
+        .setColor(0x2ecc71)
+        .setTitle("✅ THANH TOÁN THÀNH CÔNG !")
+        .setDescription("Chúng tôi đã nhận được thanh toán của bạn.\nVui lòng chờ để chúng tôi hoàn thành đơn hàng!")
+        .addFields(
+          { name: "🧾 Mã đơn", value: `\`\`\`\n${orderCode}\n\`\`\``, inline: false },
+          { name: "💰 Số tiền thanh toán", value: `\`\`\`\n${formattedMoney}\n\`\`\``, inline: false },
+          { name: "👤 Mã giao dịch", value: `\`\`\`\n${txCode}\n\`\`\``, inline: false },
+          { name: "🔐 Thời gian thanh toán", value: `\`\`\`\n${timeStr}\n\`\`\``, inline: false }
+        )
+        .setFooter({ text: `Cảm ơn bạn đã sử dụng dịch vụ! | Hôm nay lúc ${pad(now.getHours())}:${pad(now.getMinutes())}` });
+
+      await interaction.update({ embeds: [successEmbed], components: [] });
+    }
+
   } catch (error) {
     console.error(error);
     if (interaction.isRepliable()) {
@@ -525,6 +552,45 @@ client.on("messageCreate", async (message) => {
         }
       ]
     });
+  }
+  const BANK_ID = "TPB";
+  const ACCOUNT_NO = "77775379999";
+  const ACCOUNT_NAME = "BUI MANH DUY";
+
+  if (cmd === "rl") {
+    if (!message.member.permissions.has("Administrator")) return;
+
+    const args = message.content.split(" ");
+    let rawAmount = args[1];
+    if (!rawAmount) return message.reply("❌ Vui lòng nhập số tiền! Ví dụ: `!rl 150k` hoặc `!rl 150000`");
+
+    rawAmount = rawAmount.toLowerCase().replace("k", "000").replace(/[^0-9]/g, "");
+    const amount = parseInt(rawAmount);
+    if (isNaN(amount) || amount <= 0) return message.reply("❌ Số tiền không hợp lệ!");
+
+    await message.delete().catch(() => {});
+
+    const orderCode = "RL" + Math.floor(100000 + Math.random() * 900000);
+    const txCode = `${Math.floor(1000 + Math.random() * 9000)} - ${Math.floor(1000 + Math.random() * 9000)}`;
+    const formattedMoney = amount.toLocaleString("vi-VN") + " đ";
+
+    const qrUrl = `https://vietqr.io{BANK_ID}-${ACCOUNT_NO}-compact2.png?amount=${amount}&addInfo=${orderCode}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+
+    const qrEmbed = new EmbedBuilder()
+      .setColor(0xf1c40f)
+      .setTitle("💳 QUÉT MÃ ĐỂ THANH TOÁN")
+      .setDescription(`Vui lòng quét mã QR bên dưới hoặc chuyển khoản đúng nội dung để hệ thống xử lý đơn hàng.\n\n**Mã đơn:** \`${orderCode}\`\n**Số tiền:** \`${formattedMoney}\`\n**Nội dung CK:** \`${orderCode}\``)
+      .setImage(qrUrl)
+      .setFooter({ text: "Vui lòng không sửa nội dung chuyển khoản!" });
+
+    const confirmBtn = new ActionRowBuilder().addComponents(
+      new ButtonBuilder()
+        .setCustomId(`xacnhan_${orderCode}_${amount}_${txCode}`)
+        .setLabel("✅ Xác nhận đã nhận tiền")
+        .setStyle(ButtonStyle.Success)
+    );
+
+    await channel.send({ embeds: [qrEmbed], components: [confirmBtn] });
   }
 
 });
