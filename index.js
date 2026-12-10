@@ -573,7 +573,16 @@ client.on("messageCreate", async (message) => {
     const txCode = `${Math.floor(1000 + Math.random() * 9000)} - ${Math.floor(1000 + Math.random() * 9000)}`;
     const formattedMoney = amount.toLocaleString("vi-VN") + " đ";
 
-        const qrUrl = "https://" + "img.vietqr.io/image/" + BANK_ID + "-" + ACCOUNT_NO + "-compact2.png?amount=" + amount + "&addInfo=" + orderCode + "&accountName=" + encodeURIComponent(ACCOUNT_NAME);
+           const qrUrl = [
+        "https://" + "img.vietqr.io",
+  "/image/",
+
+      "TPB-77775379999-compact2.png",
+      "?amount=" + amount,
+      "&addInfo=" + orderCode,
+      "&accountName=BUI%20MANH%20DUY"
+    ].join("");
+
 
 
     const qrEmbed = new EmbedBuilder()
