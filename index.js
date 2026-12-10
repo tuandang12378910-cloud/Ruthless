@@ -582,14 +582,13 @@ client.on("messageCreate", async (message) => {
       "&addInfo=" + orderCode,
       "&accountName=BUI%20MANH%20DUY"
     ].join("");
-
-
+     const qrAttachment = new AttachmentBuilder(qrUrl, { name: "qr.png" });
 
     const qrEmbed = new EmbedBuilder()
       .setColor(0xf1c40f)
       .setTitle("💳 QUÉT MÃ ĐỂ THANH TOÁN")
       .setDescription(`Vui lòng quét mã QR bên dưới hoặc chuyển khoản đúng nội dung để hệ thống xử lý đơn hàng.\n\n**Mã đơn:** \`${orderCode}\`\n**Số tiền:** \`${formattedMoney}\`\n**Nội dung CK:** \`${orderCode}\``)
-      .setImage(qrUrl)
+      .setImage("attachment://qr.png")
       .setFooter({ text: "Vui lòng không sửa nội dung chuyển khoản!" });
 
     const confirmBtn = new ActionRowBuilder().addComponents(
@@ -599,7 +598,11 @@ client.on("messageCreate", async (message) => {
         .setStyle(ButtonStyle.Success)
     );
 
-    await channel.send({ embeds: [qrEmbed], components: [confirmBtn] });
+    await channel.send({ embeds: [qrEmbed], files: [qrAttachment], components: [confirmBtn] });
+
+
+
+    
   }
 
   
