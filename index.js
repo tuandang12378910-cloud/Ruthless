@@ -468,6 +468,7 @@ client.on("interactionCreate", async interaction => {
         files: [file]
       });
     }
+    }
         if (interaction.isButton() && interaction.customId.startsWith("xacnhan_")) {
       if (!interaction.member.permissions.has("Administrator")) {
         return interaction.reply({ content: "❌ Chỉ chủ shop mới được bấm nút này!", ephemeral: true });
@@ -492,7 +493,8 @@ client.on("interactionCreate", async interaction => {
         )
         .setFooter({ text: `Cảm ơn bạn đã sử dụng dịch vụ! | Hôm nay lúc ${pad(now.getHours())}:${pad(now.getMinutes())}` });
 
-      await interaction.update({ embeds: [successEmbed], components: [] });
+         await interaction.update({ embeds: [successEmbed], files: [], components: [] });
+
     }
 
   } catch (error) {
@@ -505,7 +507,7 @@ client.on("interactionCreate", async interaction => {
         await interaction.reply({ content: message, ephemeral: true }).catch(() => {});
       }
     }
-  }
+  
 });
 const PREFIX = "!";
 
