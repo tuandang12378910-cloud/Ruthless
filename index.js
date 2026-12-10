@@ -584,7 +584,7 @@ client.on("messageCreate", async (message) => {
       ]
     });
   }
-    if (cmd === "2fa") {
+      if (cmd === "2fa") {
     await message.delete().catch(() => {});
 
     const sao = "<a:yune:1571584390990143621>";
@@ -604,10 +604,12 @@ client.on("messageCreate", async (message) => {
       `## ${thanhGia} LƯU Ý GIÚP CHO SHOP ${thanhGia}\n` +
       `• **KHÔNG** tắt ứng dụng xác thực (backup-code) khi bên mình chưa hoàn thành đơn\n` +
       `• Email đăng kí acc discord cài 2fa của bạn phải là **EMAIL SỐNG** (bạn cầm - bạn giữ - log được)\n` +
-      `• Lần đầu cài 2fa thường disc sẽ yêu cầu bạn reset pass (gửi thư về Email), khi đó bạn reset pass rồi gửi lại **password + mã 2fa mới** cho bọn mình nhé.`;
+      `• Lần đầu cài 2fa thường disc sẽ yêu cầu bạn reset pass (gửi thư về Email), khi đó bạn reset pass rồi gửi lại **password + mã 2fa mới** cho bọn mình nhé.\n` +
+      `https://youtube.com/shorts/WAL-ddpT0ss`;
 
     return message.channel.send(text);
   }
+
 
     const BANK_ID = "TPB";
   const ACCOUNT_NO = "77775379999";
