@@ -553,15 +553,14 @@ client.on("messageCreate", async (message) => {
       ]
     });
   }
-  const BANK_ID = "TPB";
+    const BANK_ID = "TPB";
   const ACCOUNT_NO = "77775379999";
   const ACCOUNT_NAME = "BUI MANH DUY";
 
   if (cmd === "rl") {
     if (!message.member.permissions.has("Administrator")) return;
 
-    const args = message.content.split(" ");
-    let rawAmount = args[1];
+    let rawAmount = message.content.replace(/^!\s*rl/i, "").trim();
     if (!rawAmount) return message.reply("❌ Vui lòng nhập số tiền! Ví dụ: `!rl 150k` hoặc `!rl 150000`");
 
     rawAmount = rawAmount.toLowerCase().replace("k", "000").replace(/[^0-9]/g, "");
@@ -574,7 +573,7 @@ client.on("messageCreate", async (message) => {
     const txCode = `${Math.floor(1000 + Math.random() * 9000)} - ${Math.floor(1000 + Math.random() * 9000)}`;
     const formattedMoney = amount.toLocaleString("vi-VN") + " đ";
 
-    const qrUrl = `https://vietqr.io{BANK_ID}-${ACCOUNT_NO}-compact2.png?amount=${amount}&addInfo=${orderCode}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+    const qrUrl = "https://vietqr.io" + BANK_ID + "-" + ACCOUNT_NO + "-compact2.png?amount=" + amount + "&addInfo=" + orderCode + "&accountName=" + encodeURIComponent(ACCOUNT_NAME);
 
     const qrEmbed = new EmbedBuilder()
       .setColor(0xf1c40f)
@@ -591,6 +590,8 @@ client.on("messageCreate", async (message) => {
     );
 
     await channel.send({ embeds: [qrEmbed], components: [confirmBtn] });
+  }
+
   }
 
 });
