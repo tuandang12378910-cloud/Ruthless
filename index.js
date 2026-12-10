@@ -509,7 +509,7 @@ client.on("interactionCreate", async interaction => {
         await interaction.reply({ content: message, ephemeral: true }).catch(() => {});
       }
     }
-  
+  }
 });
 const PREFIX = "!";
 
