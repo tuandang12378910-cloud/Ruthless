@@ -573,16 +573,22 @@ client.on("messageCreate", async (message) => {
     const txCode = `${Math.floor(1000 + Math.random() * 9000)} - ${Math.floor(1000 + Math.random() * 9000)}`;
     const formattedMoney = amount.toLocaleString("vi-VN") + " đ";
 
-           const qrUrl = [
-        "https://" + "img.vietqr.io",
-  "/image/",
+            function buildVietQR(bin, acc, amt, info) {
+      const f = (id, val) => id + val.length.toString().padStart(2, "0") + val;
+      const accInfo = f("00", "A000000727") + f("01", f("00", bin) + f("01", acc)) + f("02", "QRIBFTTA");
+      let payload = f("00", "01") + f("01", "12") + f("38", accInfo) + f("53", "704") + f("54", amt.toString()) + f("58", "VN") + f("62", f("08", info)) + "6304";
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      }
+      return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+    }
 
-      "TPB-77775379999-compact2.png",
-      "?amount=" + amount,
-      "&addInfo=" + orderCode,
-      "&accountName=BUI%20MANH%20DUY"
-    ].join("");
-     const qrAttachment = new AttachmentBuilder(qrUrl, { name: "qr.png" });
+    const qrString = buildVietQR("970423", "77775379999", amount, orderCode);
+    const qrUrl = "https://" + "quickchart.io/qr?size=300&text=" + encodeURIComponent(qrString);
+    const qrAttachment = new AttachmentBuilder(qrUrl, { name: "qr.png" });
+ 
 
     const qrEmbed = new EmbedBuilder()
       .setColor(0xf1c40f)
