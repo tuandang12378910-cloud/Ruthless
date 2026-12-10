@@ -481,21 +481,23 @@ client.on("interactionCreate", async interaction => {
       const pad = (n) => n.toString().padStart(2, "0");
       const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear().toString().slice(-2)}`;
 
-      const successEmbed = new EmbedBuilder()
+            const successEmbed = new EmbedBuilder()
         .setColor(0x2ecc71)
         .setTitle("✅ THANH TOÁN THÀNH CÔNG !")
         .setDescription("Chúng tôi đã nhận được thanh toán của bạn.\nVui lòng chờ để chúng tôi hoàn thành đơn hàng!")
         .addFields(
-          { name: "🧾 Mã đơn", value: `\`\`\`\n${orderCode}\n\`\`\``, inline: false },
-          { name: "💰 Số tiền thanh toán", value: `\`\`\`\n${formattedMoney}\n\`\`\``, inline: false },
-          { name: "👤 Mã giao dịch", value: `\`\`\`\n${txCode}\n\`\`\``, inline: false },
-          { name: "🔐 Thời gian thanh toán", value: `\`\`\`\n${timeStr}\n\`\`\``, inline: false }
+          { name: "🧾 Mã đơn", value: "```\n" + orderCode + "\n```", inline: false },
+          { name: "💰 Số tiền thanh toán", value: "```\n" + formattedMoney + "\n```", inline: false },
+          { name: "👤 Mã giao dịch", value: "```\n" + txCode + "\n```", inline: false },
+          { name: "🔐 Thời gian thanh toán", value: "```\n" + timeStr + "\n```", inline: false }
         )
         .setFooter({ text: `Cảm ơn bạn đã sử dụng dịch vụ! | Hôm nay lúc ${pad(now.getHours())}:${pad(now.getMinutes())}` });
 
-         await interaction.update({ embeds: [successEmbed], files: [], components: [] });
-
+      await interaction.update({ embeds: [successEmbed], files: [], components: [] });
     }
+
+
+    
 
   } catch (error) {
     console.error(error);
