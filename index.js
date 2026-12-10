@@ -468,7 +468,7 @@ client.on("interactionCreate", async interaction => {
         files: [file]
       });
     }
-    }
+    
         if (interaction.isButton() && interaction.customId.startsWith("xacnhan_")) {
       if (!interaction.member.permissions.has("Administrator")) {
         return interaction.reply({ content: "❌ Chỉ chủ shop mới được bấm nút này!", ephemeral: true });
