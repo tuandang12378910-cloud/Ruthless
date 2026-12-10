@@ -505,6 +505,58 @@ client.on("messageCreate", async (message) => {
     await message.reply("🗑️ Phòng ticket sẽ bị xóa sau 3 giây...");
     setTimeout(() => channel.delete().catch(() => {}), 3000);
   }
+    if (message.content.trim().toLowerCase() === "!nicho trial") {
+    await message.delete().catch(() => {});
+
+    const promoUrl = "https://" + "promos.discord.gg/HCxVfuJt9AbXzXtSw5yRnv9J";
+
+    const text =
+      `HƯỚNG DẪN CHECK NIBI 3 THÁNG TRIAL\n\n` +
+      `ĐIỀU KIỆN\n` +
+      `> • Tài khoản Discord đã lập từ 3 tháng trở lên.\n` +
+      `> • Chưa dùng Nibi hoặc chưa gia hạn trong 12 tháng.\n\n` +
+      `CÁCH KIỂM TRA\n` +
+      `> B1: Đăng nhập Discord trên trình duyệt.\n` +
+      `> B2: Truy cập link kiểm tra:\n` +
+      `${promoUrl}\n\n` +
+      `KẾT QUẢ:\n` +
+      `• Hiện “Mã này đã được đổi”: Đủ điều kiện theo hướng dẫn.\n` +
+      `• Thông báo khác: Có thể chưa đủ điều kiện.\n\n` +
+      `*Lưu ý: Đây là link kiểm tra, không phải link mua hàng.*`;
+
+    return message.channel.send(text);
+  }
+
+  if (cmd === "setup") {
+    if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) return;
+    await message.delete().catch(() => {});
+
+    const embed = new EmbedBuilder()
+      .setColor("#7028A8")
+      .setDescription(
+        `# Hệ Thống Ticket RUTHLESS STORE 🛍️\n` +
+        `Chỉ Tạo Ticket khi cần thiết\n` +
+        `• Nhấn nút \`Mua Hàng\` bên dưới để mở ticket mua sản phẩm.\n` +
+        `• Điền đầy đủ thông tin vấn đề bạn đang gặp phải.\n` +
+        `• tag hỗ trợ <@&${process.env.SUPPORT_ROLE_ID}> để được hỗ trợ nhanh chóng.\n\n` +
+        `> ⚠️ **Lưu ý:** \`Không Tạo Ticket khi không có nhu cầu.\``
+      )
+      .setFooter({ text: "ruthless TICKET" });
+
+    const row = new ActionRowBuilder().addComponents(
+      new ButtonBuilder()
+        .setCustomId("ticket-btn-purchase")
+        .setLabel("Mua Hàng")
+        .setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder()
+        .setCustomId("ticket-btn-support")
+        .setLabel("Support")
+        .setStyle(ButtonStyle.Secondary)
+    );
+
+    return message.channel.send({ embeds: [embed], components: [row] });
+  }
+
     if (cmd === "banggia") {
     if (!message.member.permissions.has("Administrator")) return;
 
