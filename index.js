@@ -609,6 +609,26 @@ client.on("messageCreate", async (message) => {
 
     return message.channel.send(text);
   }
+  if (cmd === "rule") {
+    if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) return;
+    await message.delete().catch(() => {});
+
+    const sao = "<a:sao:1580613907398008852>";
+
+    const embed = new EmbedBuilder()
+      .setColor("#7028A8")
+      .setTitle(`${sao} LUẬT SERVER ${sao}`)
+      .setDescription(
+        `${sao} **Cấm phản thầy, bán bạn.**\n\n` +
+        `${sao} **Cấm hai mặt, đâm sau lưng.**\n\n` +
+        `${sao} **Không thích thì nói, đừng diễn.**\n\n` +
+        `${sao} **Không gây war, không phá luật.**\n\n` +
+        `${sao} **Không hợp thì biến, không tiễn.**`
+      )
+      .setFooter({ text: "RUTHLESS" });
+
+    return message.channel.send({ embeds: [embed] });
+  }
 
 
     const BANK_ID = "TPB";
