@@ -584,6 +584,31 @@ client.on("messageCreate", async (message) => {
       ]
     });
   }
+    if (cmd === "2fa") {
+    await message.delete().catch(() => {});
+
+    const sao = "<a:yune:1571584390990143621>";
+    const thanhGia = "<a:emoji_30:1580238274159714420>";
+    const melody = "<a:emoji_62:1580505663933513860>";
+
+    const chPlayUrl = "https://google.com";
+    const appStoreUrl = "https://apple.com";
+
+    const text =
+      `## ${sao} HƯỚNG DẪN CÀI 2FA - MÃ DỰ PHÒNG\n` +
+      `• **Bước 1:** Tải app **GOOGLE AUTHENTICATOR** ở [ChPlay (Android)](${chPlayUrl}) hoặc [App Store (IOS)](${appStoreUrl})\n` +
+      `• **Bước 2:** Vào app **Discord** ${melody} **Cài đặt** ${melody} **Tài khoản** ${melody} **Bật Ứng dụng xác thực** ${melody} **Copy Hash 2fa** *(ex: 5uio wqop n9kl 1njh bjaq pwiq 2thq unqa)*\n` +
+      `${melody} **Bước 3:** Vào app **Google Authenticator** ${melody} Bấm dấu **+** góc phải màn hình ${melody} **Nhập Hash 2fa** vừa copy vào phần **Your key**\n` +
+      `${melody} **Bước 4:** Vào app **Discord** ${melody} **Cài đặt** ${melody} **Tài khoản** ${melody} **Xem mã dự phòng** ${melody} **Xác minh từ Email**\n` +
+      `${melody} Chụp hình ảnh hoặc copy mã *(ex: 0f9tyezg)* rồi gửi cho bọn mình 3-5 mã.\n\n` +
+      `## ${thanhGia} LƯU Ý GIÚP CHO SHOP ${thanhGia}\n` +
+      `• **KHÔNG** tắt ứng dụng xác thực (backup-code) khi bên mình chưa hoàn thành đơn\n` +
+      `• Email đăng kí acc discord cài 2fa của bạn phải là **EMAIL SỐNG** (bạn cầm - bạn giữ - log được)\n` +
+      `• Lần đầu cài 2fa thường disc sẽ yêu cầu bạn reset pass (gửi thư về Email), khi đó bạn reset pass rồi gửi lại **password + mã 2fa mới** cho bọn mình nhé.`;
+
+    return message.channel.send(text);
+  }
+
     const BANK_ID = "TPB";
   const ACCOUNT_NO = "77775379999";
   const ACCOUNT_NAME = "BUI MANH DUY";
