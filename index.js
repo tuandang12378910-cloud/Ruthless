@@ -593,7 +593,7 @@ client.on("messageCreate", async (message) => {
     await channel.send({ embeds: [qrEmbed], components: [confirmBtn] });
   }
 
-  }
+  
 
 });
 
