@@ -725,5 +725,27 @@ client.on("interactionCreate", async (interaction) => {
     console.error("Lỗi nút xác nhận:", err);
   }
 });
+client.on('messageCreate', async (message) => {
+    if (message.author.bot) return;
+
+    if (message.content === '!luat') {
+        if (!message.member.permissions.has("Administrator")) {
+            return message.reply('❌ Bạn không có quyền dùng lệnh này!');
+        }
+
+        const rulesEmbed = new EmbedBuilder()
+            .setColor(0xFF0000)
+            .setTitle('📜 NỘI QUY SERVER')
+            .addFields(
+                { name: '1.', value: 'Nghiêm cấm xúc phạm, công kích cá nhân (kể cả người nước ngoài) hoặc gây mất đoàn kết giữa các thành viên trong server.' },
+                { name: '2.', value: 'Không được tự ý gây war, khiêu khích hay kéo bè phái gây ảnh hưởng đến cộng đồng.' },
+                { name: '3.', value: 'Mọi mâu thuẫn cá nhân vui lòng tự giải quyết bên ngoài server. Không mang chuyện riêng vào làm ảnh hưởng tập thể.' },
+                { name: '4.', value: 'Thành viên vi phạm, nếu bị phát hiện sẽ **BAN THẲNG TAY – KHÔNG CẢNH CÁO, KHÔNG NGOẠI LỆ**.' }
+            );
+
+        await message.delete().catch(() => {});
+        await message.channel.send({ embeds: [rulesEmbed] });
+    }
+});
 
 client.login(process.env.TOKEN);
