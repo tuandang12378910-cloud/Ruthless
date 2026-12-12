@@ -735,7 +735,7 @@ client.on('messageCreate', async (message) => {
 
         const rulesEmbed = new EmbedBuilder()
             .setColor(0x000001)
-            .setTitle('<a:bufferfly:1580789480682553466> NỘI QUY SERVER — RUTHLESS <a:bufferfly:1580789480682553466>')
+            .setTitle('<a:bufferfly:1580789480682553466> NỘI QUY SERVER <a:bufferfly:1580789480682553466>')
             .setThumbnail(message.guild.iconURL({ dynamic: true }))
             .setDescription(
                 `<a:muiten:1580789975576739862> **1.** Nghiêm cấm xúc phạm, công kích cá nhân (kể cả người nước ngoài) hoặc gây mất đoàn kết giữa các thành viên trong server.\n\n` +
@@ -743,14 +743,14 @@ client.on('messageCreate', async (message) => {
                 `<a:muiten:1580789975576739862> **3.** Mọi mâu thuẫn cá nhân vui lòng tự giải quyết bên ngoài server. Không mang chuyện riêng vào làm ảnh hưởng tập thể.\n\n` +
                 `> <a:muiten:1580789975576739862> **4.** Thành viên vi phạm, nếu bị phát hiện sẽ **BAN THẲNG TAY – KHÔNG CẢNH CÁO, KHÔNG NGOẠI LỆ**.`
             )
-                .setImage('https://catbox.moe')
-
-           .setFooter({ text: 'RUTHLESS' });
+            .setImage('https://catbox.moe/itds2d.gif')
+            .setFooter({ text: 'RUTHLESS' });
 
         await message.delete().catch(() => {});
         await message.channel.send({ embeds: [rulesEmbed] });
     }
 });
+
 
 
 
