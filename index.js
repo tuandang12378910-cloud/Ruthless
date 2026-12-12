@@ -743,15 +743,15 @@ client.on('messageCreate', async (message) => {
                 `<a:muiten:1580789975576739862> **3.** Mọi mâu thuẫn cá nhân vui lòng tự giải quyết bên ngoài server. Không mang chuyện riêng vào làm ảnh hưởng tập thể.\n\n` +
                 `> <a:muiten:1580789975576739862> **4.** Thành viên vi phạm, nếu bị phát hiện sẽ **BAN THẲNG TAY – KHÔNG CẢNH CÁO, KHÔNG NGOẠI LỆ**.`
             )
-            .setImage('https://cdn.discordapp.com/attachments/1115328304006824011/1581234769864171661/55C2B047-78E9-486E-B86D-9E168495CB5F.gif?ex=6b1e5f23&is=6b1d0da3&hm=f1d366dec2b5142659479f7f92c1f205f0184d2c28a9cff71bbe57b0d25c1b76&')
-            .setFooter({ text: 'RUTHLESS' });
+                .setImage('https://catbox.moe')
+
+           .setFooter({ text: 'RUTHLESS' });
 
         await message.delete().catch(() => {});
         await message.channel.send({ embeds: [rulesEmbed] });
     }
 });
 
-    }
-});
+
 
 client.login(process.env.TOKEN);
