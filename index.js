@@ -743,7 +743,7 @@ client.on('messageCreate', async (message) => {
                 `<a:muiten:1580789975576739862> **3.** Mọi mâu thuẫn cá nhân vui lòng tự giải quyết bên ngoài server. Không mang chuyện riêng vào làm ảnh hưởng tập thể.\n\n` +
                 `> <a:muiten:1580789975576739862> **4.** Thành viên vi phạm, nếu bị phát hiện sẽ **BAN THẲNG TAY – KHÔNG CẢNH CÁO, KHÔNG NGOẠI LỆ**.`
             )
-            .setImage('https://files.catbox.moe/itds2d.gif')
+            .setImage('https://cdn.discordapp.com/attachments/1569416742491660409/1581243167867412521/55C2B047-78E9-486E-B86D-9E168495CB5F.gif?ex=6b1e66f5&is=6b1d1575&hm=91e7b3b09a62a50e17704bb1651bdaaf4fa827ed13060f03f3aae6995387d87f&')
             .setFooter({ text: 'RUTHLESS' });
 
         await message.delete().catch(() => {});
