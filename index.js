@@ -743,7 +743,7 @@ client.on('messageCreate', async (message) => {
                 `<a:muiten:1580789975576739862> **3.** Mọi mâu thuẫn cá nhân vui lòng tự giải quyết bên ngoài server. Không mang chuyện riêng vào làm ảnh hưởng tập thể.\n\n` +
                 `> <a:muiten:1580789975576739862> **4.** Thành viên vi phạm, nếu bị phát hiện sẽ **BAN THẲNG TAY – KHÔNG CẢNH CÁO, KHÔNG NGOẠI LỆ**.`
             )
-            .setImage('https://catbox.moe/itds2d.gif')
+            .setImage('https://files.catbox.moe/itds2d.gif')
             .setFooter({ text: 'RUTHLESS' });
 
         await message.delete().catch(() => {});
