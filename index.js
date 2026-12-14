@@ -676,10 +676,12 @@ client.on("messageCreate", async (message) => {
       return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
     }
 
-            
+
+      
     
 
-    const qrString = buildVietQR(bin,acc , amount, orderCode);
+    const qrString = buildVietQR(bin, acc, String(amount), orderCode);     
+      
     const qrUrl = "https://" + "quickchart.io/qr?size=300&text=" + encodeURIComponent(qrString);
     const qrAttachment = new AttachmentBuilder(qrUrl, { name: "qr.png" });
  
