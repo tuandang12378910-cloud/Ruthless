@@ -22,7 +22,8 @@ const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent
+    GatewayIntentBits.MessageContent,
+     GatewayIntentBits.GuildMessageReactions
   ],
   partials: [Partials.Channel]
 });
@@ -749,9 +750,145 @@ client.on('messageCreate', async (message) => {
         await message.delete().catch(() => {});
         await message.channel.send({ embeds: [rulesEmbed] });
     }
+  const joinEmoji = '<a:emoji_119:1580634542140690578>';
+  const joinEmojiId = '1580634542140690578';
+
+  // LỆNH TẠO GIVEAWAY (!ga)
+  if (message.content.startsWith('!ga ')) {
+    if (!message.member.permissions.has(PermissionFlagsBits.ManageGuild)) {
+      return message.reply('❌ Bạn không có quyền tạo Giveaway!');
+    }
+
+    const args = message.content.slice(4).trim().split(/ +/);
+    const timeInput = args[0];
+    const winnersCount = parseInt(args[1]);
+    const prize = args.slice(2).join(' ');
+
+    if (!timeInput || isNaN(winnersCount) || winnersCount < 1 || !prize) {
+      return message.reply('⚠️ Sai cú pháp! Hãy gõ: `!ga [thời_gian] [số_giải] [phần_thưởng]`\nVí dụ: `!ga 24h 1 100k`');
+    }
+
+    const unit = timeInput.slice(-1).toLowerCase();
+    const amount = parseInt(timeInput.slice(0, -1));
+    let durationMs = 0;
+
+    if (isNaN(amount) || amount <= 0) {
+      return message.reply('⚠️ Thời gian không hợp lệ! Ví dụ: `30m`, `12h`, `1d`.');
+    }
+
+    if (unit === 'm') durationMs = amount * 60 * 1000;
+    else if (unit === 'h') durationMs = amount * 60 * 60 * 1000;
+    else if (unit === 'd') durationMs = amount * 24 * 60 * 60 * 1000;
+    else return message.reply('⚠️ Chỉ hỗ trợ đơn vị `m` (phút), `h` (giờ), hoặc `d` (ngày).');
+
+    message.delete().catch(() => {});
+
+    const endTime = Date.now() + durationMs;
+    const timestamp = Math.floor(endTime / 1000);
+    
+    // THAY LINK ẢNH BANNER SHOP CỦA BẠN VÀO DÒNG DƯỚI
+    const bannerUrl = 'https://cdn.discordapp.com/attachments/1569416742491660409/1581897169059840030/6CAA9E92-949E-4FF6-91C7-B65C9A58C675.gif?ex=6b20c80b&is=6b1f768b&hm=d1c543820e49610ec6f36fef169cec83e873a768157549a1c0d9b2bcaa718988&';
+
+    const giveawayEmbed = new EmbedBuilder()
+      .setTitle(prize)
+      .setDescription(
+        `${joinEmoji} Bấm emoji bên dưới để tham gia!\n\n` +
+        `✦・**Ending:** <t:${timestamp}:R>\n\n` +
+        `✦・**By:** ${message.author}`
+      )
+      .setThumbnail(message.author.displayAvatarURL({ dynamic: true }))
+      .setColor('#802020')
+      .setFooter({ text: `${winnersCount} giải • Ending` })
+      .setTimestamp(endTime);
+
+    if (bannerUrl.startsWith('http')) {
+      giveawayEmbed.setImage(bannerUrl);
+    }
+
+    const gwMessage = await message.channel.send({
+      content: '<a:canhhong:1581896191782690877> ✨ **GIVEAWAYS** ✨ <a:canhhong2:1581896247768518816>',
+      embeds: [giveawayEmbed]
+    });
+
+    await gwMessage.react(joinEmoji);
+
+    setTimeout(async () => {
+      try {
+        const fetchedMsg = await message.channel.messages.fetch(gwMessage.id);
+        const reaction = fetchedMsg.reactions.cache.get(joinEmojiId);
+        if (!reaction) return;
+
+        const users = await reaction.users.fetch();
+        const validUsers = users.filter(u => !u.bot);
+
+        if (validUsers.size === 0) {
+          return message.channel.send(`😢 Giveaway **${prize}** đã kết thúc nhưng không có ai tham gia!`);
+        }
+
+        const winners = validUsers.random(Math.min(winnersCount, validUsers.size));
+        const winnerMentions = Array.isArray(winners)
+          ? winners.map(w => `<@${w.id}>`).join(', ')
+          : `<@${winners.id}>`;
+
+        const endedEmbed = EmbedBuilder.from(giveawayEmbed)
+          .setDescription(
+            `${joinEmoji} Giveaway đã kết thúc!\n\n` +
+            `✦・**Người trúng giải:** ${winnerMentions}\n` +
+            `✦・**By:** ${message.author}`
+          )
+          .setColor('#2b2d31');
+
+        await fetchedMsg.edit({ embeds: [endedEmbed] });
+        await message.channel.send(`🎉 Chúc mừng ${winnerMentions} đã trúng giải **${prize}**! (By ${message.author})`);
+      } catch (err) {
+        console.error('Lỗi kết thúc giveaway:', err);
+      }
+    }, durationMs);
+  }
+
+  // LỆNH QUAY LẠI (!reroll)
+  if (message.content.startsWith('!reroll')) {
+    if (!message.member.permissions.has(PermissionFlagsBits.ManageGuild)) {
+      return message.reply('❌ Bạn không có quyền dùng lệnh này!');
+    }
+
+    const args = message.content.split(/ +/);
+    const messageId = message.reference?.messageId || args[1];
+
+    if (!messageId) {
+      return message.reply('⚠️ Hãy **Reply (trả lời)** trực tiếp vào tin nhắn Giveaway và gõ `!reroll`!');
+    }
+
+    try {
+      const targetMsg = await message.channel.messages.fetch(messageId);
+      const reaction = targetMsg.reactions.cache.get(joinEmojiId);
+
+      if (!reaction) {
+        return message.reply('❌ Không tìm thấy dữ liệu Giveaway ở tin nhắn này!');
+      }
+
+      const users = await reaction.users.fetch();
+      const validUsers = users.filter(u => !u.bot);
+
+      if (validUsers.size === 0) {
+        return message.reply('😢 Không có ai hợp lệ để quay lại!');
+      }
+
+      const newWinner = validUsers.random();
+      const prizeName = targetMsg.embeds[0]?.title || 'phần thưởng';
+
+      message.delete().catch(() => {});
+      await message.channel.send(`🎉 **REROLL!** Chúc mừng người trúng giải mới <@${newWinner.id}> cho giải **${prizeName}**!`);
+    } catch (err) {
+      message.reply('❌ Không tìm thấy tin nhắn Giveaway! Hãy chắc chắn bạn đang gõ lệnh ở đúng kênh chứa Giveaway đó.');
+    }
+  }
 });
 
-
-
-
 client.login(process.env.TOKEN);
+
+
+
+
+
+
