@@ -677,7 +677,7 @@ client.on("messageCreate", async (message) => {
     }
 
             
-    }
+    
 
     const qrString = buildVietQR(bin,acc , amount, orderCode);
     const qrUrl = "https://" + "quickchart.io/qr?size=300&text=" + encodeURIComponent(qrString);
