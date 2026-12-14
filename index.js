@@ -635,7 +635,7 @@ client.on("messageCreate", async (message) => {
         const bankConfigs = {
       rl: { bin: "970423", acc: "77775379999" },
       rlkun: { bin: "970422", acc: "0915124126" },
-      rlhan: { bin: "971005", acc: "0934548850" }
+      rlhan: { bin: "971025", acc: "0934548850" }
     };
 
     if (bankConfigs[cmd]) {
@@ -658,17 +658,25 @@ client.on("messageCreate", async (message) => {
     const orderCode = "RL" + Math.floor(100000 + Math.random() * 900000);
     const txCode = `${Math.floor(1000 + Math.random() * 9000)} - ${Math.floor(1000 + Math.random() * 9000)}`;
     const formattedMoney = amount.toLocaleString("vi-VN") + " đ";
-
-            function buildVietQR(bin, acc, amt, info) {
+    function buildVietQR(bin, acc, amt, note) {
       const f = (id, val) => id + val.length.toString().padStart(2, "0") + val;
       const accInfo = f("00", "A000000727") + f("01", f("00", bin) + f("01", acc)) + f("02", "QRIBFTTA");
-      let payload = f("00", "01") + f("01", "12") + f("38", accInfo) + f("53", "704") + f("54", amt.toString()) + f("58", "VN") + f("62", f("08", info)) + "6304";
+      
+      // Tự động thêm mã định danh ví MoMo nếu là BIN 971025
+      const extraField = bin === "971025" 
+        ? f("05", "MOMOW2W931727540") + f("08", note) 
+        : f("08", note);
+
+      let payload = f("00", "01") + f("01", "12") + f("38", accInfo) + f("53", "704") + f("54", amt) + f("58", "VN") + f("62", extraField) + "6304";
       let crc = 0xFFFF;
       for (let i = 0; i < payload.length; i++) {
         crc ^= payload.charCodeAt(i) << 8;
-        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? (crc << 1) ^ 0x1021 : crc << 1;
       }
       return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+    }
+
+            
     }
 
     const qrString = buildVietQR(bin,acc , amount, orderCode);
