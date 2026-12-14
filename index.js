@@ -642,10 +642,11 @@ client.on("messageCreate", async (message) => {
       const { bin, acc } = bankConfigs[cmd];
 
 
-  if (cmd === "rl") {
+  
     if (!message.member.permissions.has("Administrator")) return;
 
-    let rawAmount = message.content.replace(/^!\s*rl/i, "").trim();
+        let rawAmount = message.content.trim().split(/\s+/)[1];
+
     if (!rawAmount) return message.reply("❌ Vui lòng nhập số tiền! Ví dụ: `!rl 150k` hoặc `!rl 150000`");
 
     rawAmount = rawAmount.toLowerCase().replace("k", "000").replace(/[^0-9]/g, "");
