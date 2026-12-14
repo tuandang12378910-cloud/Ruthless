@@ -632,9 +632,15 @@ client.on("messageCreate", async (message) => {
   }
 
 
-    const BANK_ID = "TPB";
-  const ACCOUNT_NO = "77775379999";
-  const ACCOUNT_NAME = "BUI MANH DUY";
+        const bankConfigs = {
+      rl: { bin: "970423", acc: "77775379999" },
+      rlkun: { bin: "970422", acc: "0915124126" },
+      rlhan: { bin: "971005", acc: "0934548850" }
+    };
+
+    if (bankConfigs[cmd]) {
+      const { bin, acc } = bankConfigs[cmd];
+
 
   if (cmd === "rl") {
     if (!message.member.permissions.has("Administrator")) return;
@@ -664,7 +670,7 @@ client.on("messageCreate", async (message) => {
       return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
     }
 
-    const qrString = buildVietQR("970423", "77775379999", amount, orderCode);
+    const qrString = buildVietQR(bin,acc , amount, orderCode);
     const qrUrl = "https://" + "quickchart.io/qr?size=300&text=" + encodeURIComponent(qrString);
     const qrAttachment = new AttachmentBuilder(qrUrl, { name: "qr.png" });
  
