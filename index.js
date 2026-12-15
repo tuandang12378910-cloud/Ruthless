@@ -883,7 +883,7 @@ client.on('messageCreate', async (message) => {
      try {
     const targetMsg = await message.channel.messages.fetch({ message: messageId, force: true });
     const rawUsers = await client.rest.get(
-      `/channels/${message.channel.id}/messages/${messageId}/reactions/${encodeURIComponent('a:canhhong:1581896191782690877')}?limit=100`
+      `/channels/${message.channel.id}/messages/${messageId}/reactions/${encodeURIComponent('<a:emoji_119:1580634542140690578>')}?limit=100`
     );
 
     const validUsers = rawUsers.filter(u => !u.bot);
