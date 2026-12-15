@@ -999,6 +999,8 @@ client.on('messageCreate', async (message) => {
       const play = require('play-dl');
 
       await message.reply(`🔍 Đang tìm: **${query}**...`);
+           const scClientId = await play.getFreeClientID();
+      await play.setToken({ soundcloud: { client_id: scClientId } });
 
       // Tìm bài hát trên SoundCloud (ổn định nhất trên Railway)
       const searched = await play.search(query, { limit: 1, source: { soundcloud: 'tracks' } });
