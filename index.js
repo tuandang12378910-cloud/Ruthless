@@ -901,7 +901,49 @@ client.on('messageCreate', async (message) => {
     console.error(err);
     message.reply('❌ Không tìm thấy tin nhắn hoặc dữ liệu reaction!');
   }
- 
+   // LỆNH QUÉT REACTION & CHỌN NGƯỜI THẮNG (!chon)
+  if (message.content.startsWith('!chon')) {
+    const coQuyen =
+      message.member.permissions.has("Administrator") ||
+      message.member.roles.cache.has("1579910546793431061");
+    if (!coQuyen) return;
+
+    const messageId = message.reference?.messageId;
+    if (!messageId) {
+      return message.reply('⚠️ Hãy **Reply (Trả lời)** vào tin nhắn giveaway cần quay thưởng và gõ `!chon`!');
+    }
+
+    try {
+      const targetMsg = await message.channel.messages.fetch({ message: messageId, force: true });
+
+      let allParticipants = new Map();
+      for (const reaction of targetMsg.reactions.cache.values()) {
+        const users = await reaction.users.fetch();
+        users.forEach(u => {
+          if (!u.bot) allParticipants.set(u.id, u);
+        });
+      }
+
+      const validUsers = Array.from(allParticipants.values());
+      if (validUsers.length === 0) {
+        return message.reply('😢 Không tìm thấy ai đã thả emoji ở tin nhắn này!');
+      }
+
+      const winner = validUsers[Math.floor(Math.random() * validUsers.length)];
+      const prizeName = targetMsg.embeds[0]?.title || 'decu sáu sáu';
+
+      message.delete().catch(() => {});
+
+      await message.channel.send(
+        `🎉 **KẾT QUẢ GIVEAWAY!** 🎉\n` +
+        `Chúc mừng ${winner} đã may mắn trúng giải **${prizeName}** (trong tổng số **${validUsers.length}** người tham gia)!`
+      );
+    } catch (err) {
+      console.error(err);
+      message.reply(`❌ Lỗi khi quét danh sách: ${err.message}`);
+    }
+  }
+
   }
 });
 
