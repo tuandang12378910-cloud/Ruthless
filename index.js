@@ -834,7 +834,8 @@ client.on('messageCreate', async (message) => {
     setTimeout(async () => {
       try {
         const fetchedMsg = await message.channel.messages.fetch(gwMessage.id);
-        const reaction = fetchedMsg.reactions.cache.get(joinEmojiId);
+        const reaction = fetchedMsg.reactions.cache.first();
+
         if (!reaction) return;
 
         const users = await reaction.users.fetch();
@@ -880,7 +881,8 @@ client.on('messageCreate', async (message) => {
 
     try {
       const targetMsg = await message.channel.messages.fetch(messageId);
-      const reaction = targetMsg.reactions.cache.get(joinEmojiId);
+      const reaction = targetMsg.reactions.cache.first();
+
 
       if (!reaction) {
         return message.reply('❌ Không tìm thấy dữ liệu Giveaway ở tin nhắn này!');
