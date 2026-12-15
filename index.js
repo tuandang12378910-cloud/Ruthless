@@ -995,6 +995,7 @@ client.on('messageCreate', async (message) => {
     }
 
         try {
+     process.env.FFMPEG_PATH = require('ffmpeg-static');
       const { joinVoiceChannel, createAudioPlayer, createAudioResource } = require('@discordjs/voice');
       const scdl = require('soundcloud-downloader').default;
 
