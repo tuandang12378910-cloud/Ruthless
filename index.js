@@ -26,7 +26,8 @@ const client = new Client({
      GatewayIntentBits.GuildMessageReactions,
     GatewayIntentBits.GuildMembers,
   ],
-  partials: [Partials.Channel]
+    partials: [Partials.Channel, Partials.Message, Partials.Reaction]
+
 });
 
 const TYPES = {
@@ -879,30 +880,28 @@ client.on('messageCreate', async (message) => {
       return message.reply('⚠️ Hãy **Reply (trả lời)** trực tiếp vào tin nhắn Giveaway và gõ `!reroll`!');
     }
 
-    try {
-      const targetMsg = await message.channel.messages.fetch({ message: messageId, force: true });
-      const reaction = targetMsg.reactions.cache.first();
+     try {
+    const targetMsg = await message.channel.messages.fetch({ message: messageId, force: true });
+    const rawUsers = await client.rest.get(
+      `/channels/${message.channel.id}/messages/${messageId}/reactions/${encodeURIComponent('a:canhhong:1581896191782690877')}?limit=100`
+    );
 
+    const validUsers = rawUsers.filter(u => !u.bot);
 
-      if (!reaction) {
-        return message.reply('❌ Không tìm thấy dữ liệu Giveaway ở tin nhắn này!');
-      }
-
-      const users = await reaction.users.fetch();
-      const validUsers = users.filter(u => !u.bot);
-
-      if (validUsers.size === 0) {
-        return message.reply('😢 Không có ai hợp lệ để quay lại!');
-      }
-
-      const newWinner = validUsers.random();
-      const prizeName = targetMsg.embeds[0]?.title || 'phần thưởng';
-
-      message.delete().catch(() => {});
-      await message.channel.send(`🎉 **REROLL!** Chúc mừng người trúng giải mới <@${newWinner.id}> cho giải **${prizeName}**!`);
-    } catch (err) {
-      message.reply('❌ Không tìm thấy tin nhắn Giveaway! Hãy chắc chắn bạn đang gõ lệnh ở đúng kênh chứa Giveaway đó.');
+    if (validUsers.length === 0) {
+      return message.reply('😢 Không có ai hợp lệ tham gia!');
     }
+
+    const newWinner = validUsers[Math.floor(Math.random() * validUsers.length)];
+    const prizeName = targetMsg.embeds[0]?.title || 'Giveaway';
+
+    message.delete().catch(() => {});
+    await message.channel.send(`🎉 **REROLL!** Chúc mừng <@${newWinner.id}> đã trúng giải **${prizeName}**!`);
+  } catch (err) {
+    console.error(err);
+    message.reply('❌ Không tìm thấy tin nhắn hoặc dữ liệu reaction!');
+  }
+ 
   }
 });
 
