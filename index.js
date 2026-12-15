@@ -994,41 +994,50 @@ client.on('messageCreate', async (message) => {
       return message.reply('⚠️ Nhập tên bài hát hoặc link SoundCloud! Ví dụ: `!play Lạc Trôi`');
     }
 
-    try {
-      const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = require('@discordjs/voice');
-      const play = require('play-dl');
+        try {
+      const { joinVoiceChannel, createAudioPlayer, createAudioResource } = require('@discordjs/voice');
+      const scdl = require('soundcloud-downloader').default;
 
       await message.reply(`🔍 Đang tìm: **${query}**...`);
-           const scClientId = await play.getFreeClientID();
-      await play.setToken({ soundcloud: { client_id: scClientId } });
 
-      // Tìm bài hát trên SoundCloud (ổn định nhất trên Railway)
-      const searched = await play.search(query, { limit: 1, source: { soundcloud: 'tracks' } });
-      if (!searched || searched.length === 0) {
-        return message.channel.send('❌ Không tìm thấy bài hát này!');
+      let trackUrl = '';
+      let trackName = query;
+
+      if (query.startsWith('http')) {
+        const res = await fetch(query, { method: 'HEAD', redirect: 'follow' });
+        trackUrl = res.url.split('?')[0];
+        const info = await scdl.getInfo(trackUrl);
+        trackName = info.title;
+      } else {
+        const searchRes = await scdl.search({ query: query, limit: 1, resourceType: 'tracks' });
+        if (!searchRes.collection || searchRes.collection.length === 0) {
+          return message.channel.send('❌ Không tìm thấy bài hát này trên SoundCloud!');
+        }
+        trackUrl = searchRes.collection[0].permalink_url;
+        trackName = searchRes.collection[0].title;
       }
 
-      const stream = await play.stream(searched[0].url);
-      const resource = createAudioResource(stream.stream, { inputType: stream.type });
+      const stream = await scdl.download(trackUrl);
+      const resource = createAudioResource(stream);
 
       const connection = joinVoiceChannel({
         channelId: voiceChannel.id,
         guildId: message.guild.id,
         adapterCreator: message.guild.voiceAdapterCreator,
         selfDeaf: true,
-        selfMute: false // Bật mic để phát nhạc
+        selfMute: false
       });
 
       const player = createAudioPlayer();
       player.play(resource);
       connection.subscribe(player);
 
-      await message.channel.send(`🎶 Đang phát: **${searched[0].name}**`);
+      await message.channel.send(`🎶 Đang phát: **${trackName}**`);
     } catch (err) {
       console.error(err);
       message.channel.send(`❌ Lỗi phát nhạc: ${err.message}`);
     }
-  }
+
 
   if (message.content === '!stop') {
     const { getVoiceConnection } = require('@discordjs/voice');
