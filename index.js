@@ -1037,7 +1037,7 @@ client.on('messageCreate', async (message) => {
       console.error(err);
       message.channel.send(`❌ Lỗi phát nhạc: ${err.message}`);
     }
-
+  }
 
   if (message.content === '!stop') {
     const { getVoiceConnection } = require('@discordjs/voice');
