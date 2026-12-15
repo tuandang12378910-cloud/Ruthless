@@ -982,6 +982,60 @@ client.on('messageCreate', async (message) => {
     }
     return message.reply('⚠️ Bot hiện không ở trong room voice nào.');
   }
+  // LỆNH PHÁT NHẠC (!play <tên bài hoặc link> và !stop)
+  if (message.content.startsWith('!play ')) {
+    const voiceChannel = message.member.voice.channel;
+    if (!voiceChannel) {
+      return message.reply('⚠️ Bạn cần vào một kênh Voice trước rồi mới bật nhạc được!');
+    }
+
+    const query = message.content.slice(6).trim();
+    if (!query) {
+      return message.reply('⚠️ Nhập tên bài hát hoặc link SoundCloud! Ví dụ: `!play Lạc Trôi`');
+    }
+
+    try {
+      const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = require('@discordjs/voice');
+      const play = require('play-dl');
+
+      await message.reply(`🔍 Đang tìm: **${query}**...`);
+
+      // Tìm bài hát trên SoundCloud (ổn định nhất trên Railway)
+      const searched = await play.search(query, { limit: 1, source: { soundcloud: 'tracks' } });
+      if (!searched || searched.length === 0) {
+        return message.channel.send('❌ Không tìm thấy bài hát này!');
+      }
+
+      const stream = await play.stream(searched[0].url);
+      const resource = createAudioResource(stream.stream, { inputType: stream.type });
+
+      const connection = joinVoiceChannel({
+        channelId: voiceChannel.id,
+        guildId: message.guild.id,
+        adapterCreator: message.guild.voiceAdapterCreator,
+        selfDeaf: true,
+        selfMute: false // Bật mic để phát nhạc
+      });
+
+      const player = createAudioPlayer();
+      player.play(resource);
+      connection.subscribe(player);
+
+      await message.channel.send(`🎶 Đang phát: **${searched[0].name}**`);
+    } catch (err) {
+      console.error(err);
+      message.channel.send(`❌ Lỗi phát nhạc: ${err.message}`);
+    }
+  }
+
+  if (message.content === '!stop') {
+    const { getVoiceConnection } = require('@discordjs/voice');
+    const connection = getVoiceConnection(message.guild.id);
+    if (connection) {
+      connection.destroy();
+      return message.reply('⏹️ Đã dừng phát nhạc và thoát room!');
+    }
+  }
 
 });
 
