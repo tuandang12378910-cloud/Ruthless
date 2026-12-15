@@ -24,6 +24,7 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
      GatewayIntentBits.GuildMessageReactions
+    GatewayIntentBits.GuildMembers,
   ],
   partials: [Partials.Channel]
 });
@@ -643,7 +644,8 @@ client.on("messageCreate", async (message) => {
 
 
   
-    if (!message.member.permissions.has("Administrator")) return;
+    if (!message.member.permissions.has("Administrator") && !message.member.roles.cache.has("1579910546793431061")) return;
+
 
         let rawAmount = message.content.trim().split(/\s+/)[1];
 
