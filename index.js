@@ -900,9 +900,9 @@ client.on('messageCreate', async (message) => {
   } catch (err) {
     console.error(err);
     message.reply('❌ Không tìm thấy tin nhắn hoặc dữ liệu reaction!');
+   }
   }
-   // LỆNH QUÉT REACTION & CHỌN NGƯỜI THẮNG (!chon)
-  if (message.content.startsWith('!chon')) {
+    if (message.content.startsWith('!chon')) {
     const coQuyen =
       message.member.permissions.has("Administrator") ||
       message.member.roles.cache.has("1579910546793431061");
@@ -944,7 +944,6 @@ client.on('messageCreate', async (message) => {
     }
   }
 
-  }
 });
 
 client.login(process.env.TOKEN);
