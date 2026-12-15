@@ -23,12 +23,13 @@ const client = new Client({
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
-     GatewayIntentBits.GuildMessageReactions,
+    GatewayIntentBits.GuildMessageReactions,
     GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildVoiceStates
   ],
-    partials: [Partials.Channel, Partials.Message, Partials.Reaction]
-
+  partials: [Partials.Channel, Partials.Message, Partials.Reaction]
 });
+
 
 const TYPES = {
   support: "Hỗ trợ",
@@ -942,6 +943,44 @@ client.on('messageCreate', async (message) => {
       console.error(err);
       message.reply(`❌ Lỗi khi quét danh sách: ${err.message}`);
     }
+  }
+  // LỆNH TREO ROOM VOICE (!join và !leave)
+  if (message.content === '!join') {
+    const coQuyen =
+      message.member.permissions.has("Administrator") ||
+      message.member.roles.cache.has("1579910546793431061");
+    if (!coQuyen) return;
+
+    const voiceChannel = message.member.voice.channel;
+    if (!voiceChannel) {
+      return message.reply('⚠️ Bạn cần vào một kênh Voice trước rồi mới gọi bot vào treo!');
+    }
+
+    const { joinVoiceChannel } = require('@discordjs/voice');
+    joinVoiceChannel({
+      channelId: voiceChannel.id,
+      guildId: message.guild.id,
+      adapterCreator: message.guild.voiceAdapterCreator,
+      selfDeaf: true,
+      selfMute: true
+    });
+
+    return message.reply(`✅ Đã vào treo room **${voiceChannel.name}** 24/7!`);
+  }
+
+  if (message.content === '!leave') {
+    const coQuyen =
+      message.member.permissions.has("Administrator") ||
+      message.member.roles.cache.has("1579910546793431061");
+    if (!coQuyen) return;
+
+    const { getVoiceConnection } = require('@discordjs/voice');
+    const connection = getVoiceConnection(message.guild.id);
+    if (connection) {
+      connection.destroy();
+      return message.reply('👋 Bot đã rời khỏi room voice!');
+    }
+    return message.reply('⚠️ Bot hiện không ở trong room voice nào.');
   }
 
 });
