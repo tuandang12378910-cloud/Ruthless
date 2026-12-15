@@ -880,7 +880,7 @@ client.on('messageCreate', async (message) => {
     }
 
     try {
-      const targetMsg = await message.channel.messages.fetch(messageId);
+      const targetMsg = await message.channel.messages.fetch({ message: messageId, force: true });
       const reaction = targetMsg.reactions.cache.first();
 
 
